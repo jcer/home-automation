@@ -1,0 +1,87 @@
+# Exempelautomationer för odlingssystemet.
+# Byt entity_id till de faktiska entity IDs som Home Assistant skapar.
+# Hjälpare som behövs:
+#   input_boolean.bevattning_paus
+#   input_number.bevattning_minuter
+#   switch.pump_odling
+
+alias: Odling - bevattna enligt schema
+description: Kör pumpen två gånger per dag med manuell pausfunktion
+mode: single
+
+trigger:
+  - platform: time
+    at: "07:00:00"
+  - platform: time
+    at: "20:00:00"
+
+condition:
+  - condition: state
+    entity_id: input_boolean.bevattning_paus
+    state: "off"
+
+action:
+  - service: switch.turn_on
+    target:
+      entity_id: switch.pump_odling
+
+  - delay:
+      seconds: "{{ (states('input_number.bevattning_minuter') | float(3) * 60) | int }}"
+
+  - service: switch.turn_off
+    target:
+      entity_id: switch.pump_odling
+
+---
+
+alias: Odling - säkerhetsavstängning pump
+description: Stänger av pumpen om den varit på för länge
+mode: restart
+
+trigger:
+  - platform: state
+    entity_id: switch.pump_odling
+    to: "on"
+    for:
+      minutes: 10
+
+action:
+  - service: switch.turn_off
+    target:
+      entity_id: switch.pump_odling
+
+---
+
+# Framtida alternativ till schemaautomation.
+# Använd först efter kalibrering av sensor.kruka_jordfuktighet.
+
+alias: Odling - bevattna vid torr jord
+description: Kör en kort cykel när jorden varit torr en stund
+mode: single
+
+trigger:
+  - platform: numeric_state
+    entity_id: sensor.kruka_jordfuktighet
+    below: 30
+    for:
+      minutes: 15
+
+condition:
+  - condition: state
+    entity_id: input_boolean.bevattning_paus
+    state: "off"
+  - condition: state
+    entity_id: switch.pump_odling
+    state: "off"
+
+action:
+  - service: switch.turn_on
+    target:
+      entity_id: switch.pump_odling
+
+  - delay:
+      minutes: 3
+
+  - service: switch.turn_off
+    target:
+      entity_id: switch.pump_odling
