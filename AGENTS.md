@@ -11,8 +11,9 @@ egenbyggt, lokalt styrt dropbevattningssystem som är första byggstenen i ett
 Repo-projektet i Todoist heter: `home-automation ⚙️`.
 
 Ägaren använder Fedora/Hyprland och ett Tailscale-baserat homelab med Docker.
-Home Assistant används ännu inte, men ska införas som nav. Befintlig Plejd-
-belysning behålls tills vidare och ska inte vara grund för nya inköp.
+Home Assistant Container kör nu på homelab och ska införas som nav. Onboarding,
+första säkerhetskopiering och åtkomstkontroll återstår. Befintlig Plejd-belysning
+behålls tills vidare och ska inte vara grund för nya inköp.
 
 ## Mål och principer
 
@@ -39,6 +40,8 @@ belysning behålls tills vidare och ska inte vara grund för nya inköp.
 
 ## Första systemet
 
+- Tillfällig bevattning: kapillärbevattning med rena bomullsremsor från
+  kökshandduk och vattenbehållare; ingen pump eller 230 V behövs för testet.
 - Pump: Meec Tools fontänpump 15 l/min, 18 W, Jula art. 015271.
 - Slang: Biltema droppslang 1/2\", 15 m, art. 14-5001.
 - Tank: Biltema livsmedelsgodkänd rektangulär 10-litersbalja,
@@ -58,6 +61,9 @@ belysning behålls tills vidare och ska inte vara grund för nya inköp.
   säkerhetsavstängning.
 - Efter hårdvaruändringar ska manuell provkörning, läckagekontroll och kontroll
   av pumpens faktiska vattenflöde göras innan schemaautomation aktiveras.
+- Kapillärbevattningen ska först testas med fuktad jord och förvattnade vekar.
+  Den får inte lämnas obevakad i fem dygn utan att förbrukning, fuktnivå och
+  vattenreserv har verifierats.
 
 ## Dokumentationsregler
 
@@ -70,10 +76,19 @@ belysning behålls tills vidare och ska inte vara grund för nya inköp.
 
 ## Rekommenderad arbetsordning
 
-1. Installera Home Assistant Container och säkerhetskopiering.
-2. Anslut ZBT-2 med USB-förlängning och konfigurera ZHA.
-3. Lägg till Shelly-pluggen och kör pumpen manuellt.
-4. Lägg till jordfukt- och klimatsensor.
-5. Kalibrera jordfuktsvärden mot den aktuella jordblandningen.
-6. Aktivera tidsstyrning med paus och säkerhetsavstängning.
-7. Lägg till vattennivå, läckage och därefter behovsstyrd bevattning.
+1. Slutför Home Assistant-onboarding på homelab med ett unikt starkt lösenord,
+   kontrollera åtkomst via Tailscale och skapa första säkerhetskopian.
+2. Bygg den tillfälliga kapillärlösningen: fukta jorden, förvattna två
+   bomullsremsor per kruka och placera vattenbehållaren i nivå med eller något
+   över krukan.
+3. Mät vattenförbrukningen i litermått under minst tre timmar och kontrollera
+   därefter lösningen igen efter 12–24 timmar. Beräkna femdygnsbehov med cirka
+   30 procent reserv och kontrollera att jorden inte blir vattenmättad.
+4. Använd kapillärlösningen för onsdag–söndag endast om testet visar stabil
+   fukt och tillräcklig vattenreserv; ordna helst en manuell kontroll efter
+   första dygnet.
+5. Dokumentera faktisk förbrukning och resultat i projektets dokumentation.
+6. Utvärdera därefter pump och slang separat. Kontrollera anslutning, tryck,
+   flöde, läckage och hård avstängning innan pumpen får någon automatik.
+7. Slutför protokollbeslutet innan ZBT-2 köps. Därefter kan Shelly-plugg,
+   jordfukt- och klimatsensor samt ZHA läggas till stegvis.
