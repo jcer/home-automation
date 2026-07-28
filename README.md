@@ -11,12 +11,17 @@ enskild odlingskruka och lägger grunden för ett lokalt, öppet smart hem.
 
 ## Status
 
-Projektet är i planerings- och inköpsfas. Home Assistant är inte installerat
-ännu. Befintlig Plejd-belysning fortsätter att användas separat.
+Projektet är i planerings- och inköpsfas. Home Assistant Container kör nu på
+homelabbet; onboarding, backup och hårdvaruanslutningar återstår. Befintlig
+Plejd-belysning fortsätter att användas separat.
 
-## Viktigaste beslutet
+## Protokollbeslut
 
-Zigbee blir primärt protokoll för nya sensorer och smarta uttag. Home Assistant
-Connect ZBT-2 används först som Zigbee-koordinator. Matter/Thread sparas som
-framtida komplement med separat radio om det behövs.
+Zigbee är ett pragmatiskt förstahandsalternativ för batterisensorer i den första
+bevattningsversionen, främst eftersom det finns mogna, lokalt användbara
+produkter för jordfukt och temperatur. Det är inte ett krav för den övergripande
+arkitekturen och ska inte låsa framtida inköp.
 
+Matter/Thread är ett aktivt framtidsspår. Radio väljs efter den konkreta
+produkten och dess lokala Home Assistant-stöd. Ingen koordinator köps innan
+Home Assistant Container, backup och nätverk är verifierade.

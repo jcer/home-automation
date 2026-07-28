@@ -1,7 +1,8 @@
 # Inköpslista och produktbeslut
 
 Priser och lagerstatus kontrollerades 2026-07-24. Priser är därför ögonblicks-
-bilder och kan ändras.
+bilder och kan ändras. Protokollvalet omprövas efter att Home Assistant är
+installerat och de faktiska sensorerna har verifierats.
 
 ## Bevattningsdel
 
@@ -17,13 +18,22 @@ bilder och kan ändras.
 
 | Funktion | Produkt | Inköpsställe | Pris/status |
 |---|---|---|---|
-| Zigbee-koordinator | Home Assistant Connect ZBT-2 | Inet | 519 kr, i lager vid kontroll |
+| Zigbee-koordinator | Home Assistant Connect ZBT-2 | Inet | 519 kr, i lager vid kontroll; köp först efter protokollbeslut |
 | Budget-koordinator | Sonoff ZBDongle-E | StyraHem | 279 kr kampanj, i lager vid kontroll |
 | Pumpstyrning | Shelly Outdoor Plug S Gen3, SOPSG3-M | Kjell & Company | 399 kr, i lager vid kontroll |
 | Jordfukt | ThirdReality Soil Moisture Sensor Gen2, P1SMS1B-EU | Inet | 279 kr, i lager vid kontroll |
 | Lufttemperatur/fukt | Sonoff SNZB-02P | StyraHem | 149 kr kampanj |
 
 ## Alternativ och avgränsningar
+
+### Zigbee kontra Matter/Thread
+
+Zigbee är inte bortvalt eller utfasat, men koordinatorn ska inte köpas enbart
+för att följa en tidigare arkitekturtext. Zigbee är fortsatt ett rimligt val
+för de listade batterisensorerna. Matter/Thread är ett alternativ när en
+konkret sensor eller annan enhet ger bättre lokal funktion och tillgänglighet.
+Thread kräver Border Router och Matter i Container-installationen kräver en
+separat Matter Server-container, vilket gör det till ett större första steg.
 
 ### IKEA GRILLPLATS
 
@@ -53,9 +63,10 @@ En öppen egenbyggd lösning kan använda ESPHome med en BH1750 eller VEML7700:
 ## Källor
 
 - [Home Assistant Connect ZBT-2 hos Inet](https://www.inet.se/produkt/8310220/home-assistant-connect-zbt-2)
+- [Meec Tools fontänpump 15 l/min 18 W hos Jula](https://www.jula.se/catalog/bygg-och-farg/badrum-och-vvs/vattenpumpar/tradgardspumpar/fontanpump-015271/)
+- [Anslut digital utomhustimer IP44, art. 006248 hos Jula](https://www.jula.se/catalog/el-och-belysning/elinstallation/belysningstillbehor/timers/digital-utomhustimer-006248/)
 - [Sonoff ZBDongle-E hos StyraHem](https://www.styrahem.se/p/778/zigbee-30-threadmatter-usb-sticka-sonoff-zbdongle-e)
 - [Shelly Outdoor Plug S Gen3 hos Kjell](https://www.kjell.com/se/produkter/smarta-hem/fjarrstrombrytare/fjarrstrombrytare-for-utomhusbruk/shelly-outdoor-plug-s-gen3-smart-utomhuskontakt-mocha-p52283)
 - [ThirdReality jordfuktighetssensor hos Inet](https://www.inet.se/produkt/8310269/thirdreality-jordfuktighetssensor-gen2)
 - [Xiaomi BLE i Home Assistant](https://www.home-assistant.io/integrations/xiaomi_ble)
 - [ESP32-C3-Zero-M hos Electrokit](https://www.electrokit.com/esp32-c3-utvecklingskort-with-headers)
-
