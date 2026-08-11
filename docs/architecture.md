@@ -1,12 +1,99 @@
 # Arkitektur och utbyggnadsplan
 
-Kontrollerad och dokumenterad: 2026-07-25.
+Kontrollerad och dokumenterad: 2026-08-05.
 
 ## Vision
 
 Home Assistant ska vara lokalt nav för ett smart hem där ägaren kontrollerar
 enheter, automationer och data. Leverantörsmoln ska inte vara en teknisk
 förutsättning.
+
+## Mediaspelare till projektor
+
+Den nyinköpta projektorn är en Andersson PDX-L3000. Den har Full HD-upplösning
+(1920 × 1080), stöd för avkodning av 4K, 400 ANSI lumen, Linux TV 5.2,
+inbyggd Chromecast och trådlös display. Den har Netflix och YouTube integrerat,
+Wi-Fi på 2,4/5 GHz, Bluetooth 5.0, HDMI, USB-A och 3,5 mm ljudutgång.
+Projektorn har LED-ljuskälla, 120 W effektförbrukning, 19 V/6,32 A matning och
+inbyggda högtalare på 2 × 5 W. Specifikationerna dokumenterades 2026-08-03.
+
+En separat mediaspelare köps inte i första steget. Den inbyggda Chromecast-
+funktionen och projektorns appar ska provas först. HDMI fungerar som lokal
+fallback om en extern spelare senare behövs.
+
+Första verifieringen ska omfatta:
+
+- casting från de telefoner/datorer som ska användas
+- uppspelning av de aktuella streamingtjänsterna, särskilt Netflix
+- lokala medier via USB-A eller nätverk
+- ljud via inbyggda högtalare och 3,5 mm-utgång
+- automatisk fokus/keystone, fjärrkontroll och eventuell HDMI-CEC
+- stabilitet på det lokala Wi-Fi-nätet och standby-beteende
+
+En extern mediaspelare blir aktuell först om den inbyggda lösningen saknar
+någon nödvändig tjänst, ger otillräcklig lokal uppspelning eller behöver bättre
+fjärrkontroll/integration. Den ska i så fall dokumenteras som ett separat men
+integrationsbart system.
+
+## Projektorduk
+
+En manuell celexon Economy-projektorduk, 90 tum, 16:9, artikel 1090253, är
+beställd 2026-08-05. Bildytan är 200 × 113 cm och kassetten är cirka 221 × 6 ×
+6 cm. Vikten är cirka 9 kg.
+
+Duken ska monteras framför ett fönster. Säljaren har bekräftat att den svarta
+baksidan blockerar ljus som kommer bakifrån genom duken. Ljus som läcker runt
+dukens sidor kan däremot behöva hanteras med persienn eller mörkläggningsgardin.
+
+Monteringen planeras mot fönsterkarm eller bakomliggande träregel, inte direkt i
+tunt foder eller takpanel. Det behövs en stabil, vågrät monteringsyta på minst
+cirka 225–230 cm. Kassetten ska monteras helt i våg och duken måste kunna rullas
+ned fritt framför fönstret. Den sneda takytan används därför inte som direkt
+infästningsyta.
+
+## DIY-bevattning för upp till fyra plantor
+
+Första pumpanläggningen placeras i ett odlingstält i källaren och dimensioneras
+för högst fyra plantor. Det är en inomhusinstallation med korta slangdragningar
+och utan krav på utomhusklassad pumpstyrning. Vattenbehållaren ska stå stabilt
+i en sekundär uppsamlingsbricka inne i eller direkt intill tältet.
+
+Systemet byggs med separata lågspänningsdelar:
+
+```text
+12 V nätaggregat
+        │
+   säkring + ESPHome-styrning
+        │
+   12 V pump i tanken
+        │
+   filter → tryckregulator → 4 mm mikroslang → fyra droppunkter
+```
+
+Pumpen ska styras på 12 V DC av en ESPHome-nod med MOSFET eller lämpligt
+DC-relä. Home Assistant får då lokal status, körtid och säkerhetslogik via
+ESPHome utan att pumpens 230 V-sida behöver kopplas eller automatiseras.
+
+Minimikrav för första versionen:
+
+- 12 V pump med specificerad strömförbrukning och slanganslutning
+- 12 V nätaggregat dimensionerat för pumpens maximala ström
+- separat säkring på lågspänningssidan
+- filter, tryckregulator och fyra individuella droppunkter
+- flottörbrytare som torrkörningsskydd
+- läckagesensor eller fuktindikering på golv/uppsamlingsbricka
+- hård tidsgräns i ESPHome och Home Assistant
+
+Vattenflöde mäts först genom kalibrerad körtid och uppmätt volym. En
+flödesgivare kan läggas till senare om körtidsmätning inte ger tillräcklig
+noggrannhet. Jordfuktighet mäts separat med en Home Assistant-kompatibel
+sensor. Luftfuktighet och temperatur i tältet kan mätas med Sonoff-sensorn,
+men den ska placeras skyddat från direkt kondens och stänk.
+
+[Meec Tools fontänpump 015271](https://www.jula.se/catalog/bygg-och-farg/badrum-och-vvs/vattenpumpar/tradgardspumpar/fontanpump-015271/)
+tillsammans med Biltemas 1/2-tums droppslang 14-5001 valdes bort som
+huvudspår: pumpen är specificerad till 0,14 bar medan slangen anges för
+1,5 bar arbetstryck, vilket gör kombinationen tryckmässigt inkompatibel.
 
 ## Lager
 
@@ -53,6 +140,20 @@ Home Assistant Connect ZBT-2 ska dedikeras till Zigbee i första fasen. Vid
 framtida Thread-behov används en separat radio, eftersom Zigbee och Thread inte
 bör köras som multiprotokoll på samma adapter för kritisk drift.
 
+### Utvärderade och bortvalda alternativ
+
+- **IKEA GRILLPLATS** — Matter över Thread, men kräver en Thread Border
+  Router. Inte förstahandsval för pumpstyrningen eftersom Shelly-lösningen
+  ger lokal WiFi/MQTT, IP44-klassning och inga ytterligare
+  Thread-komponenter.
+- **Nedis SmartLife** — bortvald för nya funktioner eftersom den är
+  Tuya-baserad och inte passar kravet på molnfri lokal kontroll.
+- **Xiaomi Mi Flora** — möjligt lokalt Bluetooth-alternativ för jordfukt,
+  temperatur, ljus och näringsvärde. Home Assistant har stöd via
+  [Xiaomi BLE](https://www.home-assistant.io/integrations/xiaomi_ble), men
+  räckvidden kan kräva en ESPHome Bluetooth-proxy. Alternativ, inte
+  huvudval.
+
 ## Beslutspunkt innan radioköp
 
 Installera först Home Assistant Container, backup och lokal åtkomst. Inventera
@@ -79,7 +180,8 @@ inte av protokollvalet.
 6. Tidsstyrd automation med paus och hård tidsgräns.
 7. Läckagesensor, vattennivåsensor och larm.
 8. Kalibrerad jordfuktsstyrning med hysteres och cooldown.
-9. ESPHome för egna ljus-, nivå- och specialsensorer.
+9. ESPHome för egna ljus-, nivå- och specialsensorer, t.ex. en BH1750 eller
+   VEML7700 på ett Waveshare ESP32-C3-Zero-M.
 
 Plejd-belysningen lämnas orörd. En eventuell Home Assistant-integration är
 senare ett integrationsprojekt, inte ett skäl att byta fungerande belysning.
@@ -90,3 +192,9 @@ senare ett integrationsprojekt, inte ett skäl att byta fungerande belysning.
 - [Home Assistant Matter](https://www.home-assistant.io/integrations/matter/)
 - [Home Assistant Connect ZBT-2](https://www.home-assistant.io/connect/zbt-2)
 - [Home Assistant Thread](https://www.home-assistant.io/integrations/thread/)
+- [Home Assistant Xiaomi BLE](https://www.home-assistant.io/integrations/xiaomi_ble)
+- [Meec Tools fontänpump 015271 hos Jula](https://www.jula.se/catalog/bygg-och-farg/badrum-och-vvs/vattenpumpar/tradgardspumpar/fontanpump-015271/)
+- [Waveshare ESP32-C3-Zero-M hos Electrokit](https://www.electrokit.com/esp32-c3-utvecklingskort-with-headers)
+
+Konkreta produktval, priser och köpstatus hanteras löpande i Todoist
+(projektet `home-automation`), inte i denna fil.
