@@ -36,21 +36,14 @@ ska inte röras.
    sudo tailscale serve --bg --https=8443 http://127.0.0.1:8123
    ```
 
-3. Lägg till i `configuration.yaml` (importeras vid första start):
-
-   ```yaml
-   http:
-     use_x_forwarded_for: true
-     trusted_proxies:
-       - 127.0.0.1
-       - ::1
-   ```
-
-4. Från Home Assistant 2026.12 flyttas HTTP-inställningar till gränssnittet och
-   måste bekräftas. Öppna Inställningar, System, Nätverk, HTTP-server och
-   bekräfta ändringen inom 5 minuter efter omstarten. Annars återställs den
-   (symptom: `400: Bad Request` och felet "not set-up for reverse proxies" i
-   loggen). Därefter styrs inställningarna från gränssnittet.
+3. Ställ in reverse proxy i Home Assistant: Inställningar, System, Nätverk,
+   HTTP-server, Reverse proxy. Slå på "Trust X-Forwarded-For" och lägg till
+   betrodda proxys `127.0.0.1/32` och `::1/128`. Från 2026.12 hanteras
+   HTTP-inställningar i gränssnittet och ska inte stå i `configuration.yaml`
+   (ett `http:`-block där ignoreras och ger en Repairs-varning).
+4. Home Assistant startar om. Bekräfta ändringen i rutan som visas inom 5
+   minuter, annars återställs den (symptom: `400: Bad Request` och felet "not
+   set-up for reverse proxies" i loggen).
 
 Port 8123 lyssnar fortfarande på alla gränssnitt och är nåbar i klartext på
 LAN. Begränsning återstår.
