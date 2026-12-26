@@ -19,6 +19,10 @@ behålls tills vidare och ska inte vara grund för nya inköp.
 
 - Lokal kontroll först; ingen funktion får kräva Tuya-, Nedis- eller annat
   leverantörsmoln.
+- Undantag (Johan, 2026-12-26): Panasonic Comfort Cloud får användas för
+  luftvärmepumpen i Nösund, bara för bekvämlighet (frånvaro, förvärmning). Se
+  `docs/luftvarmepump-nosund.md`. Ingen säkerhetsfunktion och inget i
+  bevattningen får bero på leverantörsmoln.
 - Öppna standarder och öppna projekt prioriteras: Home Assistant, Zigbee,
   Matter/Thread, MQTT och ESPHome.
 - Köp ska kunna återanvändas när systemet växer från en kruka till flera.

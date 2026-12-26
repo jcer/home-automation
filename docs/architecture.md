@@ -84,6 +84,31 @@ Minimikrav för första versionen:
 - läckagesensor eller fuktindikering på golv/uppsamlingsbricka
 - hård tidsgräns i ESPHome och Home Assistant
 
+### Inköpta komponenter och specifikationer
+
+StyraHem, order 114896, 2026-08-07, totalt 786 kr inklusive 59 kr frakt.
+Uppgifterna är hämtade från StyraHems produktsidor 2026-12-26; något separat
+PDF-datablad har inte hittats.
+
+| Art.nr | Produkt | Pris | Specifikation |
+|---|---|---|---|
+| GR030 | Vattenpump 12 V | 449 kr | 12 V DC (DC-hona), normalt 2–3 A, max 60 W / 5 A, 5 l/min, 8 bar, IP67, 3 m slang 8 mm, anslutningar för 4 och 8 mm samt snabbkoppling |
+| GR005 | Bevattningssystem, 25 enheter | 229 kr | 20 m slang Dn 7/4 mm, 25 droppmunstycken, 25 stödpinnar, 24 T-kopplingar, krananslutning. Ska inte köras kontinuerligt utan tidsstyras |
+| GR020 | Tryckregulator 1,7 bar | 49 kr | 3/4" hona till 3/4" hane, reducerar till 1,7 bar (25 PSI) |
+
+Planerat men ej köpt: flottörbrytare GR043 (79 kr, normalt öppen, 0–24 V, max
+10 W, M12, kan monteras upside down för normalt sluten).
+
+Slutsatser:
+
+- Nätaggregat: stabiliserat 12 V DC, minst 6 A (pumpens max är 5 A) med
+  skruvplint eller kontakt som passar pumpens DC-hona. Kontaktens storlek är
+  inte angiven på produktsidan och ska kontrolleras mot pumpen.
+- Pumpen ger upp till 8 bar, så tryckregulatorn GR020 krävs före droppslangen.
+- ESP32-S3-Zero matas med 5 V via en liten buck-regulator från 12 V.
+- Pumpens startström och beteende mot stängd slang är inte specificerade och
+  ska observeras vid provkörning med litermått.
+
 Vattenflöde mäts först genom kalibrerad körtid och uppmätt volym. En
 flödesgivare kan läggas till senare om körtidsmätning inte ger tillräcklig
 noggrannhet. Jordfuktighet mäts separat med en Home Assistant-kompatibel
@@ -185,6 +210,47 @@ inte av protokollvalet.
 
 Plejd-belysningen lämnas orörd. En eventuell Home Assistant-integration är
 senare ett integrationsprojekt, inte ett skäl att byta fungerande belysning.
+
+### Plejd i Home Assistant (utredning 2026-12-26)
+
+Ingen officiell Plejd-integration finns. Rekommenderat om belysningen ska in i
+Home Assistant är
+[thomasloven/hass-plejd](https://github.com/thomasloven/hass-plejd), en
+Bluetooth-integration (HACS eller manuellt i `custom_components`).
+
+- **Lokalt efter start:** integrationen hämtar enhetslistan och
+  Bluetooth-nycklarna från Plejd-molnet när den startar och loggar in med
+  Plejd-kontot. Därefter går styrningen lokalt över Bluetooth. Plejd-molnet
+  måste alltså vara uppe vid omstart av Home Assistant. Detta är ett smalt
+  undantag från principen om lokal kontroll och ska godkännas av Johan innan
+  integrationen införs.
+- **Stöd:** lampor, dimmrar, reläer, knappar (som events), scener och TMR-01.
+  Vridratten WRT-01 ger bara tryckhändelser, inte vridning. GWY-01 används inte
+  av integrationen.
+- **Maskinvara:** en ESPHome Bluetooth-proxy (`bluetooth_proxy` med
+  `active: true`) inom räckhåll för Plejds mesh. Shelly-proxyer fungerar inte.
+  Uppskattad kostnad för ett ESP32-kort 100–200 kr, ej prisverifierad.
+- **Begränsningar:** varje nätanslutet Plejd-don tar bara en styrande
+  anslutning åt gången, så med få sådana don kan Home Assistant och
+  Plejd-appen eller GWY-01 inte styra samtidigt. Don som ligger för långt från
+  varandra för att bilda ett mesh löses inte av en andra proxy utan kräver
+  separata system i Plejd-appen. Efter uppdatering av Home Assistant kan
+  knappar spamma händelser; åtgärden är att uppdatera firmware i Plejd-appen.
+- **Bortvalt:** `icanos/hassio-plejd` (kräver Home Assistant OS och MQTT, stöder
+  inte Bluetooth-proxy, vi kör Container) och
+  [Voldsrud/ha-plejd-cloud](https://github.com/Voldsrud/ha-plejd-cloud)
+  (styr via Plejds moln, bryter mot lokalprincipen).
+- **Plats och meshtest:** homelabbet står på kontoret, som är en annan byggnad än
+  huset. Kontorets utebelysning och husets belysning ligger i samma Plejd-system.
+  Johan verifierade 2026-12-26 att en lampa i den avlägsna byggnaden går att
+  styra över enbart Bluetooth från kontoret, så meshet når över avståndet.
+  Därför räcker en Bluetooth-proxy eller laptopens egen adapter vid kontoret.
+  Ingen Tailscale-nod behövs i huset för Plejd.
+- **Öppna frågor:** om laptopens inbyggda Bluetooth når kontorets utelampor och
+  går att använda från Docker-containern (annars en ESP32-proxy, ca 100–200 kr,
+  ej prisverifierad), om en GWY-01 finns och hur många nätanslutna don systemet
+  har. Meshets pålitlighet över avståndet bör följas upp efter installation.
+  Ingenting köps eller installeras utan Johans ja.
 
 ## Referenser
 

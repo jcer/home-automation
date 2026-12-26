@@ -8,6 +8,7 @@ plantor i ett odlingstält i källaren.
 
 - [Arkitektur och utbyggnadsplan](docs/architecture.md)
 - [Home Assistant-automationer](docs/home-assistant-automation.yaml)
+- [Luftvärmepump och varmvattenberedare i Nösund](docs/luftvarmepump-nosund.md)
 
 Inköpslista och köpstatus hanteras i Todoist (projektet `home-automation`),
 inte som en fil i detta repo.
