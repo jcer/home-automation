@@ -246,6 +246,12 @@ Bluetooth-integration (HACS eller manuellt i `custom_components`).
   styra över enbart Bluetooth från kontoret, så meshet når över avståndet.
   Därför räcker en Bluetooth-proxy eller laptopens egen adapter vid kontoret.
   Ingen Tailscale-nod behövs i huset för Plejd.
+- **Installerat 2026-12-26:** filerna ligger i
+  `/opt/homeassistant/config/custom_components/plejd` på homelabbet som version
+  0.21.3. Senare versioner (0.22.x) kräver Home Assistant 2026.8 eller 2026.11,
+  och homelabbet kör 2026.7.2. Integrationen är inte aktiverad förrän Home
+  Assistant startats om och Johan loggat in med sitt Plejd-konto. Uppgradera
+  Home Assistant och integrationen tillsammans vid ett senare tillfälle.
 - **Öppna frågor:** om laptopens inbyggda Bluetooth når kontorets utelampor och
   går att använda från Docker-containern (annars en ESP32-proxy, ca 100–200 kr,
   ej prisverifierad), om en GWY-01 finns och hur många nätanslutna don systemet

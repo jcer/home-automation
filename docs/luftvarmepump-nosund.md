@@ -23,7 +23,8 @@ Underlag och beslutsunderlag, 2026-12-26. Inget är köpt, installerat eller
   det är oklart om den installerade enheten (faktura: "NZ25YKE") är samma
   hårdvarurevision.
 - Garantipåverkan av ESPHome-vägen går inte att fastställa utifrån underlaget.
-  Fråga Novitech skriftligt innan innedelen öppnas.
+  Garantifrågan till Novitech hanteras av Johan i ett annat projekt och ingår inte
+  här. ESPHome-vägen ska inte påbörjas före skriftligt besked.
 - Med molnvägen behövs ingen Tailscale-nod i huset: Home Assistant når
   Panasonic över internet. Nätverket i huset behöver bara fungera. ESPHome-vägen
   kräver en subnet router i huset.
