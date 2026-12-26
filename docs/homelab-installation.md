@@ -23,6 +23,48 @@ sudo docker compose -f /opt/homeassistant/compose.yaml up -d
 Home Assistant nås sedan på `http://homelab:8123` eller via homelabbets lokala
 Tailscale-adress.
 
+## HTTPS via Tailscale
+
+Home Assistant nås med HTTPS på `https://homelab.<tailnet>.ts.net:8443`, bara
+inom tailnetet. Port 443 på homelabbet används av en annan tjänst (Funnel) och
+ska inte röras.
+
+1. Kräver att HTTPS-certifikat är aktiverade i Tailscale-admin.
+2. Starta proxyn på homelabbet:
+
+   ```sh
+   sudo tailscale serve --bg --https=8443 http://127.0.0.1:8123
+   ```
+
+3. Lägg till i `configuration.yaml` (importeras vid första start):
+
+   ```yaml
+   http:
+     use_x_forwarded_for: true
+     trusted_proxies:
+       - 127.0.0.1
+       - ::1
+   ```
+
+4. Från Home Assistant 2026.12 flyttas HTTP-inställningar till gränssnittet och
+   måste bekräftas. Öppna Inställningar, System, Nätverk, HTTP-server och
+   bekräfta ändringen inom 5 minuter efter omstarten. Annars återställs den
+   (symptom: `400: Bad Request` och felet "not set-up for reverse proxies" i
+   loggen). Därefter styrs inställningarna från gränssnittet.
+
+Port 8123 lyssnar fortfarande på alla gränssnitt och är nåbar i klartext på
+LAN. Begränsning återstår.
+
+## Uppdatera Home Assistant
+
+1. Kör backupen (`backup.sh`, se nedan) och läs releasenoterna.
+2. Byt bildtagg i `/opt/homeassistant/compose.yaml` (behåll en kopia av gamla
+   filen) och kör `sudo docker compose pull && sudo docker compose up -d`.
+3. Kontrollera loggen och att Plejd och övriga integrationer kommer tillbaka.
+
+Uppdaterad 2026-12-26 från 2026.7.2 till 2026.12.2 efter säkerhetsfix för
+orjson ([blogginlägg](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/)).
+
 ## Kontroll före hårdvara
 
 1. Skapa administratör och kontrollera lokal åtkomst.

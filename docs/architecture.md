@@ -254,9 +254,9 @@ Bluetooth-integration (HACS eller manuellt i `custom_components`).
   byggnaden styrs från Home Assistant. Enheter, namn och områden
   importerades från Plejd (bland annat Utomhus, Sovrum Stuga, Kontor Stuga,
   Utbyggnad).
-- **Versioner:** senare versioner (0.22.x) kräver Home Assistant 2026.8 eller
-  2026.11, och homelabbet kör 2026.7.2. Uppgradera Home Assistant och
-  integrationen tillsammans vid ett senare tillfälle, efter eget beslut.
+- **Versioner:** homelabbet kör Home Assistant 2026.12.2 (uppdaterat
+  2026-12-26) och Plejd v0.21.3, som fungerade efter uppdateringen. Senare
+  versioner (0.22.x) kan nu installeras, men det är inte gjort.
 - **Att tänka på:** Plejd-appen och Home Assistant kan inte styra samma
   nätanslutna don samtidigt. Meshets pålitlighet över avståndet bör följas upp.
   Plejd-molnet måste vara uppe när Home Assistant startar om (nycklarna hämtas
