@@ -246,17 +246,21 @@ Bluetooth-integration (HACS eller manuellt i `custom_components`).
   styra över enbart Bluetooth från kontoret, så meshet når över avståndet.
   Därför räcker en Bluetooth-proxy eller laptopens egen adapter vid kontoret.
   Ingen Tailscale-nod behövs i huset för Plejd.
-- **Installerat 2026-12-26:** filerna ligger i
-  `/opt/homeassistant/config/custom_components/plejd` på homelabbet som version
-  0.21.3. Senare versioner (0.22.x) kräver Home Assistant 2026.8 eller 2026.11,
-  och homelabbet kör 2026.7.2. Integrationen är inte aktiverad förrän Home
-  Assistant startats om och Johan loggat in med sitt Plejd-konto. Uppgradera
-  Home Assistant och integrationen tillsammans vid ett senare tillfälle.
-- **Öppna frågor:** om laptopens inbyggda Bluetooth når kontorets utelampor och
-  går att använda från Docker-containern (annars en ESP32-proxy, ca 100–200 kr,
-  ej prisverifierad), om en GWY-01 finns och hur många nätanslutna don systemet
-  har. Meshets pålitlighet över avståndet bör följas upp efter installation.
-  Ingenting köps eller installeras utan Johans ja.
+- **I drift sedan 2026-12-26:** `hass-plejd` version 0.21.3 ligger i
+  `/opt/homeassistant/config/custom_components/plejd` på homelabbet. Home
+  Assistant använder laptopens egen Bluetooth (`/run/dbus` är mountad i
+  containern), så ingen Bluetooth-proxy behövs. Plejd upptäcktes automatiskt,
+  Johan loggade in med sitt Plejd-konto, och lampor i kontoret och i den andra
+  byggnaden styrs från Home Assistant. Enheter, namn och områden
+  importerades från Plejd (bland annat Utomhus, Sovrum Stuga, Kontor Stuga,
+  Utbyggnad).
+- **Versioner:** senare versioner (0.22.x) kräver Home Assistant 2026.8 eller
+  2026.11, och homelabbet kör 2026.7.2. Uppgradera Home Assistant och
+  integrationen tillsammans vid ett senare tillfälle, efter eget beslut.
+- **Att tänka på:** Plejd-appen och Home Assistant kan inte styra samma
+  nätanslutna don samtidigt. Meshets pålitlighet över avståndet bör följas upp.
+  Plejd-molnet måste vara uppe när Home Assistant startar om (nycklarna hämtas
+  då). Ingen GWY-01 används.
 
 ## Referenser
 
