@@ -58,6 +58,33 @@ LAN. Begränsning återstår.
 Uppdaterad 2026-12-26 från 2026.7.2 till 2026.12.2 efter säkerhetsfix för
 orjson ([blogginlägg](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/)).
 
+## Tema och dashboard
+
+Utseendet versioneras i repot:
+
+- `deploy/homeassistant/themes/waye.yaml`: temat "Waye", med ljust och mörkt
+  läge utifrån skrivbordspaletten (`~/.local/share/waye/palette.conf`).
+- `deploy/homeassistant/dashboards/nosund.yaml`: dashboarden "Nösund" med
+  Mushroom-kort per område.
+
+Kräver Mushroom (installeras via Marketplace i Home Assistant). Tema:
+
+1. Kopiera filen till `/opt/homeassistant/config/themes/waye/waye.yaml` (en
+   egen mapp, så att Mushroom Themes inte skriver över den vid uppdatering).
+2. Kör åtgärden `frontend.reload_themes` (Utvecklarverktyg, Åtgärder). Sidan
+   måste laddas om efter ändringar, annars ligger det gamla temat kvar.
+3. Välj "Waye" under Profil, Tema, med läget på Auto.
+
+Dashboard: öppna den, välj Redigera, de tre prickarna, "Raw configuration
+editor", och klistra in innehållet i `nosund.yaml`.
+
+Att tänka på:
+
+- Mushroom hämtar färgen för tända lampor från `mush-rgb-state-light` (en
+  RGB-trippel, inte hex). Temats vanliga färgvariabler styr den inte.
+- Mushroom Themes (från Marketplace) ändrar bara former och skuggor, inte
+  färger.
+
 ## Kontroll före hårdvara
 
 1. Skapa administratör och kontrollera lokal åtkomst.
