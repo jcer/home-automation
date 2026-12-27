@@ -85,3 +85,63 @@ action:
   - service: switch.turn_off
     target:
       entity_id: switch.pump_odling
+
+---
+
+# Nösund: luftvärmepump via Panasonic Comfort Cloud (panasonic_cc).
+# Bara bekvämlighet. Ingen säkerhetsfunktion får bero på molnet, se
+# docs/luftvarmepump-nosund.md. Aktivera inte frånvaroläget innan ett separat
+# frostlarm (egen givare, inte via Panasonic) finns och är testat.
+# Entiteten climate.vardagsrum_nosund_1 skapades 2026-12-27 (området Vardagsrum ger prefixet). Hjälparna nedan finns inte än.
+#   climate.vardagsrum_nosund_1
+#   input_boolean.nosund_franvaro
+#   input_datetime.nosund_ankomst
+
+alias: Nösund - frånvaroläge på pumpen
+description: Sänker pumpen till frostskydd (8/15 °C) när ingen är i huset
+mode: single
+
+trigger:
+  - platform: state
+    entity_id: input_boolean.nosund_franvaro
+    to: "on"
+
+action:
+  - service: climate.set_preset_mode
+    target:
+      entity_id: climate.vardagsrum_nosund_1
+    data:
+      # Frostskydd 8/15 °C. Presets i installationen: none, quiet, powerful, heat_8_15.
+      preset_mode: heat_8_15
+
+---
+
+alias: Nösund - förvärmning före ankomst
+description: Slår på värme och höjer börvärdet en timme före planerad ankomst
+mode: single
+
+trigger:
+  - platform: template
+    value_template: >
+      {{ is_state('input_boolean.nosund_franvaro', 'on') and
+         (as_timestamp(states('input_datetime.nosund_ankomst')) - now().timestamp()) < 3600 }}
+
+action:
+  - service: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.nosund_franvaro
+  - service: climate.set_preset_mode
+    target:
+      entity_id: climate.vardagsrum_nosund_1
+    data:
+      preset_mode: none
+  - service: climate.set_hvac_mode
+    target:
+      entity_id: climate.vardagsrum_nosund_1
+    data:
+      hvac_mode: heat
+  - service: climate.set_temperature
+    target:
+      entity_id: climate.vardagsrum_nosund_1
+    data:
+      temperature: 21

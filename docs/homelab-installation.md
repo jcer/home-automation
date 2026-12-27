@@ -75,8 +75,13 @@ Kräver Mushroom (installeras via Marketplace i Home Assistant). Tema:
    måste laddas om efter ändringar, annars ligger det gamla temat kvar.
 3. Välj "Waye" under Profil, Tema, med läget på Auto.
 
-Dashboard: öppna den, välj Redigera, de tre prickarna, "Raw configuration
-editor", och klistra in innehållet i `nosund.yaml`.
+Dashboard: sedan 2026-12-27 körs "Nösund" i YAML-läge och hämtas från
+`/opt/homeassistant/config/dashboards/nosund.yaml` (satt i `configuration.yaml`
+under `lovelace:`, utan `mode:` på toppnivån, som är borttaget i 2026.12).
+Uppdatera genom att köra `deploy/homeassistant/deploy-dashboard.sh` och ladda om
+sidan. Dashboarden går inte längre att redigera i gränssnittet. Den gamla
+UI-dashboarden och en kopia av `configuration.yaml` finns i
+`/opt/homeassistant/backup-dashboard-20261227`.
 
 Att tänka på:
 
@@ -84,6 +89,31 @@ Att tänka på:
   RGB-trippel, inte hex). Temats vanliga färgvariabler styr den inte.
 - Mushroom Themes (från Marketplace) ändrar bara former och skuggor, inte
   färger.
+
+## Panasonic Comfort Cloud (Nösund)
+
+Beslut 2026-12-26, se `docs/luftvarmepump-nosund.md`. Integrationen
+`panasonic_cc` (sockless-coding) är installerad manuellt, utan HACS, i
+`/opt/homeassistant/config/custom_components/panasonic_cc`. Version 2026.11.1
+installerades 2026-12-27 från GitHub-taggen. Den uppdateras inte av sig själv.
+
+Installera eller uppdatera på homelabben:
+
+```sh
+cd /tmp && curl -fsSL https://github.com/sockless-coding/panasonic_cc/archive/refs/tags/<version>.tar.gz | tar xz
+sudo cp -r panasonic_cc-<version>/custom_components/panasonic_cc /opt/homeassistant/config/custom_components/
+sudo docker restart homeassistant
+```
+
+Inloggning görs av Johan (agenter hanterar inte inloggningar): Inställningar,
+Enheter och tjänster, Lägg till integration, "Panasonic Comfort Cloud".
+README rekommenderar ett separat Panasonic-konto, delat via Meny, Delning av
+enheter i appen. Johan använde i stället sitt eget konto 2026-12-27. Då kan
+mobilappen loggas ut ibland. ID:t är kontots e-postadress, inte enhetsnamnet.
+Försök inte logga in upprepat, kontot kan spärras (två felaktiga försök
+2026-12-27 gav `invalid_user_password`). Entiteter: `climate.vardagsrum_nosund_1`,
+`sensor.vardagsrum_nosund_1_inside_temperature`, `sensor.vardagsrum_nosund_1_outside_temperature`
+samt switchar för bland annat nanoe, ECONAVI och Weekly Timer.
 
 ## Kontroll före hårdvara
 

@@ -38,6 +38,40 @@ views:
       - type: grid
         cards:
           - type: heading
+            heading: Luftvärmepump
+            icon: mdi:heat-pump
+          - type: custom:mushroom-climate-card
+            entity: climate.vardagsrum_nosund_1
+            name: Nösund 1
+            hvac_modes:
+              - heat
+              - cool
+              - heat_cool
+            show_temperature_control: true
+            collapsible_controls: false
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: custom:mushroom-chips-card
+            alignment: start
+            chips:
+              - type: entity
+                entity: sensor.vardagsrum_nosund_1_inside_temperature
+                icon: mdi:home-thermometer
+              - type: entity
+                entity: sensor.vardagsrum_nosund_1_outside_temperature
+                icon: mdi:thermometer
+              - type: template
+                entity: climate.vardagsrum_nosund_1
+                icon: mdi:snowflake-thermometer
+                content: "{{ state_attr('climate.vardagsrum_nosund_1', 'preset_mode') }}"
+
+      - type: grid
+        cards:
+          - type: heading
             heading: Kontor
             icon: mdi:desk
           - type: custom:mushroom-light-card
