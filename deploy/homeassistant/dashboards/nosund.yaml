@@ -1,0 +1,156 @@
+# Dashboard "Nösund" (Mushroom). Klistras in via dashboardens
+# tre punkter, "Redigera i YAML". Kräver Mushroom (lovelace-mushroom).
+title: Nösund
+views:
+  - title: Hem
+    path: hem
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Nösund
+            heading_style: title
+            icon: mdi:home-variant
+          - type: custom:mushroom-chips-card
+            alignment: start
+            chips:
+              - type: template
+                icon: mdi:lightbulb-group-off
+                content: Släck allt
+                icon_color: red
+                tap_action:
+                  action: perform-action
+                  perform_action: light.turn_off
+                  target:
+                    entity_id: all
+              - type: entity
+                entity: sensor.sbws_90cm_c631_temperature
+                icon: mdi:thermometer
+              - type: entity
+                entity: sensor.sbws_90cm_c631_humidity
+                icon: mdi:water-percent
+              - type: entity
+                entity: binary_sensor.sbws_90cm_c631_moisture
+                icon_color: blue
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kontor
+            icon: mdi:desk
+          - type: custom:mushroom-light-card
+            entity: light.kontor_stuga_taklampa_mot_fonster
+            name: Tak mot fönster
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.kontor_stuga_taklampa_mot_vagg
+            name: Tak mot vägg
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.kontor_stuga_fonstersmyg
+            name: Fönstersmyg
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Sovrum Stuga
+            icon: mdi:bed
+          - type: custom:mushroom-light-card
+            entity: light.sovrum_stuga_taklampa
+            name: Taklampa
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.sovrum_stuga_fonstersmygar
+            name: Fönstersmygar
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Uterummet
+            icon: mdi:sofa
+          - type: custom:mushroom-light-card
+            entity: light.utbyggnad_taklampa
+            name: Taklampa
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utbyggnad_vagglampa
+            name: Vägglampa
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utbyggnad_fonstersmyg
+            name: Fönstersmyg
+            show_brightness_control: true
+            use_light_color: true
+            collapsible_controls: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Utomhus
+            icon: mdi:outdoor-lamp
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_fasadbelysning_stuga
+            name: Fasad Stuga
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_fasadbelysning_utbyggnad
+            name: Fasad Uterum
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_fasadbelysning_altan
+            name: Fasad Altan
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_fasadbelysning_entre
+            name: Fasad Entré
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_altan_spottar
+            name: Altan spottar
+            show_brightness_control: true
+            collapsible_controls: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: LED-strip altan
+            icon: mdi:led-strip-variant
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_led_strip_altanbelysning
+            name: Altan 1
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_led_strip_altanbelysning_2
+            name: Altan 2
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+            collapsible_controls: true
+          - type: custom:mushroom-light-card
+            entity: light.utomhus_led_strip_altanbelysning_3
+            name: Altan 3
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+            collapsible_controls: true

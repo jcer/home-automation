@@ -1,0 +1,87 @@
+# Home Assistant-tema "Waye".
+# Färgerna kommer från skrivbordets palett (~/.local/share/waye/palette.conf,
+# samma värden som kitty, fuzzel och mako). Följer enhetens ljust/mörkt-läge
+# när profilens Theme mode står på Auto.
+# Installeras som /opt/homeassistant/config/themes/waye/waye.yaml.
+Waye:
+  # Form (gäller i båda lägena), i linje med Mushroom Shadow
+  ha-card-border-radius: 16px
+  ha-card-border-width: 0
+  ha-card-box-shadow: 0px 2px 6px 0px rgba(0,0,0,0.16)
+
+  modes:
+    light:
+      primary-color: "#8E5365"
+      light-primary-color: "#B8788A"
+      dark-primary-color: "#6F3F4F"
+      accent-color: "#3A7F85"
+      text-primary-color: "#FFFFFF"
+
+      primary-text-color: "#1D1D1B"
+      secondary-text-color: "#595959"
+      disabled-text-color: "#9A9A9A"
+
+      primary-background-color: "#FBEEF2"
+      secondary-background-color: "#FFFFFF"
+      card-background-color: "#FFFFFF"
+      divider-color: "#ECC2CE"
+      outline-color: "#ECC2CE"
+
+      app-header-background-color: "#FFFFFF"
+      app-header-text-color: "#1D1D1B"
+      sidebar-background-color: "#FFFFFF"
+      sidebar-text-color: "#595959"
+      sidebar-icon-color: "#595959"
+      sidebar-selected-background-color: "#F3D5DE"
+      sidebar-selected-text-color: "#8E5365"
+      sidebar-selected-icon-color: "#8E5365"
+
+      state-icon-color: "#595959"
+      state-active-color: "#8E5365"
+      state-light-active-color: "#A06500"
+      # Mushroom läser tända lampors färg som RGB-trippel (#8E5365, primärfärgen)
+      mush-rgb-state-light: "142, 83, 101"
+      state-switch-active-color: "#8E5365"
+
+      error-color: "#B5402E"
+      warning-color: "#8F5A00"
+      success-color: "#2E7D5B"
+      info-color: "#4A6A8A"
+
+    dark:
+      primary-color: "#E0AEBC"
+      light-primary-color: "#F0C6D2"
+      dark-primary-color: "#B8788A"
+      accent-color: "#7FBFC4"
+      text-primary-color: "#1D1D1B"
+
+      primary-text-color: "#F5F5F5"
+      secondary-text-color: "#D2D2D2"
+      disabled-text-color: "#7D7D7D"
+
+      primary-background-color: "#1D1D1B"
+      secondary-background-color: "#2A2A28"
+      card-background-color: "#2A2A28"
+      divider-color: "#515151"
+      outline-color: "#515151"
+
+      app-header-background-color: "#1D1D1B"
+      app-header-text-color: "#F5F5F5"
+      sidebar-background-color: "#1D1D1B"
+      sidebar-text-color: "#D2D2D2"
+      sidebar-icon-color: "#D2D2D2"
+      sidebar-selected-background-color: "#2A2A28"
+      sidebar-selected-text-color: "#E0AEBC"
+      sidebar-selected-icon-color: "#E0AEBC"
+
+      state-icon-color: "#D2D2D2"
+      state-active-color: "#E0AEBC"
+      state-light-active-color: "#D9A441"
+      # Mushroom läser tända lampors färg som RGB-trippel (#E0AEBC, primärfärgen)
+      mush-rgb-state-light: "224, 174, 188"
+      state-switch-active-color: "#E0AEBC"
+
+      error-color: "#E0786A"
+      warning-color: "#D9A441"
+      success-color: "#6FB58F"
+      info-color: "#8FAFD0"
