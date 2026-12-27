@@ -11,9 +11,10 @@ egenbyggt, lokalt styrt dropbevattningssystem som är första byggstenen i ett
 Repo-projektet i Todoist heter: `home-automation ⚙️`.
 
 Ägaren använder Fedora/Hyprland och ett Tailscale-baserat homelab med Docker.
-Home Assistant Container kör nu på homelab och ska införas som nav. Onboarding,
-första säkerhetskopiering och åtkomstkontroll återstår. Befintlig Plejd-belysning
-behålls tills vidare och ska inte vara grund för nya inköp.
+Home Assistant Container (2026.12.2) kör på homelab, är i drift som nav och nås
+med HTTPS inom Tailscale. Krypterad backup till Google Drive körs nattligen.
+Plejd-belysningen styrs lokalt via homelabbets Bluetooth och är inte grund för
+nya inköp. Se `docs/homelab-installation.md` och öppna uppgifter i Todoist.
 
 ## Mål och principer
 
