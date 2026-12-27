@@ -25,9 +25,9 @@ MOSFET/DC-relä. Flottörbrytare, läckageskydd, hård tidsgräns och kalibrerin
 faktisk vattenmängd krävs innan schemaautomation aktiveras. Den gamla
 Meec/Biltema-kombinationen och Shelly Outdoor Plug är inte längre huvudspår.
 
-Projektorn är en Andersson PDX-L3000, Smart Wi-Fi Full HD, 120 W, med inbyggd
-Chromecast och appar. Separat mediaspelare köps inte innan den inbyggda
-lösningen har provats. En celexon Economy manuell projektorduk, 90 tum,
+Projektorn är en Andersson PDX-L3000, Smart Wi-Fi Full HD, 120 W, med inbyggda
+appar men utan fungerande Chromecast. En Google TV Streamer föreslås som
+mediaspelare men köps inte innan den har provats, se `docs/architecture.md`. En celexon Economy manuell projektorduk, 90 tum,
 16:9, artikel 1090253, är beställd. Den har 200 × 113 cm bildyta, svart
 ljusblockerande baksida och ska monteras framför ett fönster. Stabil vågrät
 infästning på cirka 225–230 cm krävs; sidoljus kan behöva mörkläggningsgardin.

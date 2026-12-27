@@ -12,14 +12,29 @@ förutsättning.
 
 Den nyinköpta projektorn är en Andersson PDX-L3000. Den har Full HD-upplösning
 (1920 × 1080), stöd för avkodning av 4K, 400 ANSI lumen, Linux TV 5.2,
-inbyggd Chromecast och trådlös display. Den har Netflix och YouTube integrerat,
+och trådlös display. Den har Netflix, Prime Video och YouTube integrerat,
 Wi-Fi på 2,4/5 GHz, Bluetooth 5.0, HDMI, USB-A och 3,5 mm ljudutgång.
 Projektorn har LED-ljuskälla, 120 W effektförbrukning, 19 V/6,32 A matning och
 inbyggda högtalare på 2 × 5 W. Specifikationerna dokumenterades 2026-08-03.
 
-En separat mediaspelare köps inte i första steget. Den inbyggda Chromecast-
-funktionen och projektorns appar ska provas först. HDMI fungerar som lokal
-fallback om en extern spelare senare behövs.
+Kontrollerat på nätverket 2026-12-27: projektorn kör NetRange och annonserar
+ingen Chromecast, trots att återförsäljarna anger det. Casting från mobil
+misslyckades. Den stöder DIAL, och Netflix-appens status går att läsa lokalt.
+Google Cast i Home Assistant kan därför inte användas mot projektorn själv.
+
+Förslag 2026-12-27, ej beslutat: Google TV Streamer i HDMI-porten. I uterummet
+används nästan bara streamingtjänster och ibland webb.
+
+- Skäl: appar för streamingtjänsterna och styrning på det lokala nätet från
+  Home Assistant (Android TV Remote och Google Cast).
+- Bortvalt: Kodi/LibreELEC (dåligt stöd för streamingtjänster), Apple TV 4K
+  (ingen webbläsare, ingen AirPlay från Android) och Nvidia Shield (äldre, dyr
+  och onödig för Full HD).
+- Före köp: låna hushållets befintliga Google TV Streamer en kväll och testa
+  bild, HDMI-CEC, Wi-Fi i uterummet och styrning från Home Assistant.
+- Pris: drygt 1 000 kr, uppskattat och inte kontrollerat.
+- Saknas CEC-påslagning är en IR-sändare med ESPHome reserv. Bryt inte
+  strömmen med smart plugg, fläkten kan behöva kyla ned projektorn.
 
 Första verifieringen ska omfatta:
 
@@ -29,11 +44,6 @@ Första verifieringen ska omfatta:
 - ljud via inbyggda högtalare och 3,5 mm-utgång
 - automatisk fokus/keystone, fjärrkontroll och eventuell HDMI-CEC
 - stabilitet på det lokala Wi-Fi-nätet och standby-beteende
-
-En extern mediaspelare blir aktuell först om den inbyggda lösningen saknar
-någon nödvändig tjänst, ger otillräcklig lokal uppspelning eller behöver bättre
-fjärrkontroll/integration. Den ska i så fall dokumenteras som ett separat men
-integrationsbart system.
 
 ## Projektorduk
 
