@@ -96,7 +96,7 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Sovrum Stuga
+            heading: Gästrummet
             icon: mdi:bed
           - type: custom:mushroom-light-card
             entity: light.sovrum_stuga_taklampa

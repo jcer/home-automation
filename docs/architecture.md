@@ -252,7 +252,7 @@ Bluetooth-integration (HACS eller manuellt i `custom_components`).
   containern), så ingen Bluetooth-proxy behövs. Plejd upptäcktes automatiskt,
   Johan loggade in med sitt Plejd-konto, och lampor i kontoret och i den andra
   byggnaden styrs från Home Assistant. Enheter, namn och områden
-  importerades från Plejd (bland annat Utomhus, Sovrum Stuga, Kontor Stuga,
+  importerades från Plejd (bland annat Utomhus, Gästrummet (tidigare Sovrum Stuga), Kontor Stuga,
   Utbyggnad).
 - **Versioner:** homelabbet kör Home Assistant 2026.12.2 (uppdaterat
   2026-12-26) och Plejd v0.21.3, som fungerade efter uppdateringen. Senare
